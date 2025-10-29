@@ -51,6 +51,21 @@ float Calculate(float Numeral, char Operation[4])
         return(cos(Numeral));
     else if(strncmp(Operation, "tan", 3) == 0)
         return(tan(Numeral));
+else if(strncmp(Operation, "tan", 3) == 0)
+        return(tan(Numeral));
+    
+ 
+    else if(strncmp(Operation, "log", 3) == 0)
+    {
+        printf("Основание логарифма: ");
+        scanf("%f", &SecondNumeral);
+        if(SecondNumeral <= 0 || SecondNumeral == 1 || Numeral <= 0)
+        {
+            printf("Ошибка: недопустимые значения для логарифма! ");
+            return(HUGE_VAL);
+        }
+        return(log(Numeral) / log(SecondNumeral));
+    }
     else
     {
         printf("Неправильно введено действие ");
